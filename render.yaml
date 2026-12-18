@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: fake-news-detector
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python -c "import nltk; nltk.download('stopwords', quiet=True)"
+    startCommand: gunicorn app:app
+    healthCheckPath: /

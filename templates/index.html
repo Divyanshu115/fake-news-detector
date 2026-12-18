@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake News Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Would this story hold up?</h1>
+      <p class="lede">Paste a news article. A model trained on thousands of real and fake stories will tell you which one it reads like.</p>
+    </header>
+
+    <section class="desk">
+      <label for="article">Article text</label>
+      <textarea id="article" rows="12" placeholder="Paste the full article here (at least {{ min_words }} words)…" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="check" type="button">Check article</button>
+        <button id="clear" type="button" class="ghost">Clear</button>
+        <span id="count" class="count">0 words</span>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div id="stamp" class="stamp"></div>
+      <div class="detail">
+        <p id="confidence-text" class="conf-text"></p>
+        <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+        <h2>Words that tipped the call</h2>
+        <ul id="drivers" class="drivers"></ul>
+      </div>
+    </section>
+
+    <footer>
+      This is a pattern-matching model, not a fact-check. It reflects the writing style of its training data, so confirm important claims with a trusted source.
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
